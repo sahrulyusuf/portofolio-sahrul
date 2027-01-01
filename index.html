@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahrul — Web Developer &amp; QA Portfolio</title>
+  <meta name="description"
+    content="Portofolio Sahrul, Backend Developer yang berfokus pada perancangan API yang skalabel, optimasi database, dan arsitektur sistem yang andal." />
+
+  <!-- Anti-FOUC Theme Loader -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var theme = saved || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <div class="app-wrapper">
+    <div class="app-shell">
+      <!-- Top Navigation Bar (Matches Reference Layout) -->
+      <header class="topbar">
+        <nav class="topbar-nav" aria-label="Navigasi utama">
+          <button type="button" class="top-nav-link active" data-view="about">About</button>
+          <button type="button" class="top-nav-link" data-view="portfolio">Portfolio</button>
+          <button type="button" class="top-nav-link" data-view="articles">Articles</button>
+          <button type="button" class="top-nav-link" data-view="hire">Hire me!</button>
+        </nav>
+
+        <a href="#about" class="topbar-brand" id="brand-logo" data-view="about">
+          <span id="brand-monogram">Sahrul</span><span class="brand-accent">.dev</span>
+        </a>
+
+        <div class="topbar-controls">
+          <button type="button" class="theme-pill-btn" id="theme-toggle" aria-label="Ganti Mode Gelap atau Terang"
+            title="Ganti Mode Gelap / Terang">
+            <span class="theme-pill-text">
+              <span class="theme-word-dark">Dark</span><span class="theme-slash">/</span><span
+                class="theme-word-light">Light</span>
+            </span>
+            <span class="theme-pill-icon" aria-hidden="true">
+              <!-- Moon Icon -->
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <!-- Sun Icon -->
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" class="mobile-burger-btn" id="mobile-menu-btn" aria-label="Buka menu"
+            aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <button type="button" class="mobile-nav-item active" data-view="about">About</button>
+        <button type="button" class="mobile-nav-item" data-view="portfolio">Portfolio</button>
+        <button type="button" class="mobile-nav-item" data-view="articles">Articles</button>
+        <button type="button" class="mobile-nav-item" data-view="hire">Hire me!</button>
+      </div>
+
+      <!-- Two-Column Dashboard Body -->
+      <div class="dashboard-body">
+        <!-- Left Profile Sidebar -->
+        <aside class="profile-sidebar" aria-label="Profil singkat">
+          <div class="sidebar-top">
+            <div class="avatar-frame">
+              <img id="sidebar-avatar" src="assets/Foto1-sahrul.jpg" alt="Foto profil Sahrul" loading="eager" />
+              <span class="online-indicator" title="Terbuka untuk peluang kerja"></span>
+            </div>
+
+            <h1 class="sidebar-greeting" id="sidebar-greeting">Hi! I'm Sahrul</h1>
+            <p class="sidebar-role" id="sidebar-role">Web Developer &amp; QA</p>
+          </div>
+
+          <div class="sidebar-contact-list">
+            <button type="button" class="sidebar-contact-line" id="sidebar-email-btn" title="Klik untuk salin email">
+              <span id="sidebar-email">yusufsahrul994@gmail.com</span>
+            </button>
+            <button type="button" class="sidebar-contact-line" id="sidebar-phone-btn" title="Klik untuk salin nomor">
+              <span id="sidebar-phone">+62 85692582541</span>
+            </button>
+          </div>
+
+          <div class="sidebar-socials" id="sidebar-socials" aria-label="Media sosial"></div>
+
+          <div class="sidebar-cta-group">
+            <button type="button" class="btn-pill btn-pill-primary" id="sidebar-hire-btn" data-view="hire">
+              Hire Me!
+            </button>
+            <button type="button" class="btn-pill btn-pill-secondary" id="sidebar-cv-btn">
+              Download CV
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Dynamic Content Pane -->
+        <main class="main-pane" id="main-pane">
+          <!-- VIEW 1: ABOUT (Default, Matches Reference Screenshot) -->
+          <section class="view-section active" id="view-about" data-view-panel="about">
+            <div class="about-hero">
+              <!-- Glowing Cyan Ring Visual Collage -->
+              <div class="ring-collage" aria-label="Kolase foto Sahrul">
+                <div class="collage-dots" aria-hidden="true"></div>
+                <div class="collage-ambient" aria-hidden="true"></div>
+                <div class="orbit-ring" aria-hidden="true"></div>
+                <div class="glow-ring" aria-hidden="true"></div>
+
+                <!-- Floating glass badge (top-right) -->
+                <div class="collage-float-badge badge-top-right" aria-hidden="true">
+                  <span class="badge-live-dot"></span>
+                  <span>Web Dev &amp; QA</span>
+                </div>
+
+                <!-- Glowing backend icon node (bottom-left on ring) -->
+                <div class="ring-icon-badge" aria-hidden="true" title="Backend & Database">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+                  </svg>
+                </div>
+
+                <!-- Floating tech badge (bottom-left) -->
+                <div class="collage-float-badge badge-bottom-left" aria-hidden="true">
+                  <span>Laravel &middot; MySQL</span>
+                </div>
+
+                <!-- Top-left rounded photo -->
+                <div class="collage-card collage-photo-top">
+                  <img id="collage-workspace-img" src="assets/Foto2-sahrul.jpg" alt="Foto Sahrul di perpustakaan" />
+                </div>
+
+                <!-- Bottom-right circular portrait -->
+                <div class="collage-photo-circle">
+                  <img id="collage-portrait-img" src="assets/foto3-sahrul.jpg" alt="Potret Sahrul" />
+                </div>
+              </div>
+
+              <!-- Right About Text -->
+              <div class="about-copy">
+                <div class="eyebrow-arrow">
+                  <span>Hi! About Me</span>
+                  <span class="arrow-line" aria-hidden="true"></span>
+                </div>
+
+                <h2 class="about-headline" id="about-headline"></h2>
+                <p class="about-description" id="about-description"></p>
+
+                <div class="about-quick-stats" id="about-stats"></div>
+              </div>
+            </div>
+
+            <!-- My Experience / Tech Stack Grid (Matches Reference Bottom Cards) -->
+            <div class="pane-block">
+              <div class="pane-block-header">
+                <h3 class="pane-block-title">My Experience</h3>
+                <span class="pane-block-sub">Tech stack &amp; backend tools utama</span>
+              </div>
+              <div class="tech-tile-grid" id="tech-tile-grid"></div>
+            </div>
+
+            <!-- Work History Compact Timeline (Crucial for Job Hunting!) -->
+            <div class="pane-block">
+              <div class="pane-block-header">
+                <h3 class="pane-block-title">Career Timeline</h3>
+                <span class="pane-block-sub">Riwayat kerja &amp; pencapaian utama</span>
+              </div>
+              <div class="career-list" id="career-list"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: PORTFOLIO -->
+          <section class="view-section" id="view-portfolio" data-view-panel="portfolio" hidden>
+            <div class="view-header">
+              <div>
+                <div class="eyebrow-arrow">
+                  <span>Selected Projects</span>
+                  <span class="arrow-line" aria-hidden="true"></span>
+                </div>
+                <h2 class="view-title">Portfolio &amp; Studi Kasus</h2>
+                <p class="view-subtitle">Klik <strong>Detail Studi Kasus</strong> untuk melihat alur sistem, fitur
+                  utama, dan teknologi yang digunakan.</p>
+              </div>
+              <div class="filter-pills" id="project-filters" role="group" aria-label="Filter proyek"></div>
+            </div>
+
+            <div class="portfolio-grid" id="portfolio-grid"></div>
+          </section>
+
+          <!-- VIEW 3: ARTICLES -->
+          <section class="view-section" id="view-articles" data-view-panel="articles" hidden>
+            <div class="view-header">
+              <div>
+                <div class="eyebrow-arrow">
+                  <span>Notes &amp; Learning</span>
+                  <span class="arrow-line" aria-hidden="true"></span>
+                </div>
+                <h2 class="view-title">Articles &amp; Catatan Teknis</h2>
+                <p class="view-subtitle">Tulisan singkat seputar pengembangan web dengan Laravel, pengujian kualitas
+                  (QA), dan pengelolaan data sistem informasi.</p>
+              </div>
+            </div>
+
+            <div class="articles-list" id="articles-list"></div>
+          </section>
+
+          <!-- VIEW 4: HIRE ME -->
+          <section class="view-section" id="view-hire" data-view-panel="hire" hidden>
+            <div class="view-header">
+              <div>
+                <div class="eyebrow-arrow">
+                  <span>Open to Opportunities</span>
+                  <span class="arrow-line" aria-hidden="true"></span>
+                </div>
+                <h2 class="view-title">Hire Me! — Mari Berdiskusi</h2>
+                <p class="view-subtitle">Saya terbuka untuk proyek pembuatan website (Freelance) maupun kolaborasi
+                  posisi Web Developer &amp; QA (On-site, Hybrid, atau Remote). Kirim detail kebutuhan atau jadwal
+                  diskusi di bawah ini.</p>
+              </div>
+            </div>
+
+            <div class="hire-grid">
+              <div class="hire-info-col">
+                <div class="hire-status-card">
+                  <span class="status-pill-live"><span class="live-dot"></span> Tersedia untuk peluang baru</span>
+                  <ul class="hire-facts" id="hire-facts"></ul>
+                </div>
+              </div>
+
+              <form class="hire-form" id="contact-form" novalidate>
+                <div class="form-two-col">
+                  <div class="field">
+                    <label for="sender-name">Nama / Recruiter</label>
+                    <input type="text" id="sender-name" placeholder="Contoh: Budi Santoso" required />
+                  </div>
+                  <div class="field">
+                    <label for="sender-email">Email</label>
+                    <input type="email" id="sender-email" placeholder="budi@perusahaan.com" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="sender-company">Perusahaan &amp; Posisi <span class="muted">(opsional)</span></label>
+                  <input type="text" id="sender-company" placeholder="Contoh: PT Maju Jaya — Web Developer" />
+                </div>
+
+                <div class="field">
+                  <label for="sender-message">Pesan</label>
+                  <textarea id="sender-message" rows="4"
+                    placeholder="Halo Sahrul, saya tertarik mendiskusikan proyek pembuatan web / posisi Web Developer &amp; QA..."
+                    required></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-pill btn-pill-primary">Kirim Pesan</button>
+                  <span class="form-feedback" id="form-feedback" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal (Shared by Project Architecture & Article Reader) -->
+  <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="modal-eyebrow"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close" aria-label="Tutup modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
